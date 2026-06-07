@@ -1,0 +1,290 @@
+:root {
+  --bg-color: #f4f7f9;
+  --panel-bg: #ffffff;
+  --accent-color: #0096ff;
+  --border-color: #e2e8f0;
+  --text-color: #334155;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: var(--panel-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.03);
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.left-sidebar {
+  border-right: 1px solid var(--border-color);
+}
+
+.right-sidebar {
+  border-left: 1px solid var(--border-color);
+  width: 250px;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.tools-group {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+button {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+button:hover {
+  background-color: #edf2f7;
+}
+
+button.active {
+  background-color: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.clear-btn {
+  grid-column: span 2;
+  background-color: #fee2e2;
+  color: #ef4444;
+  border: none;
+}
+
+.clear-btn:hover {
+  background-color: #fca5a5;
+}
+
+.brush-settings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brush-settings label,
+.section-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.section-label {
+  align-self: flex-start;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-color);
+}
+
+/* Нові стилі для палітри вибору кольору */
+.color-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.picker-wrapper {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+#colorSquare {
+  border-radius: 6px;
+  cursor: crosshair;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+#hueSlider {
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.hex-input-group {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+}
+
+.preview-box-small {
+  width: 35px;
+  height: 35px;
+  border-radius: 6px;
+  background-color: #000000;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+#hexInput {
+  flex-grow: 1;
+  height: 35px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0 10px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+
+#hexInput:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.canvas-container {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: auto;
+}
+
+.canvas-stack {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.canvas-stack canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background-color: transparent;
+  transition: opacity 0.1s linear;
+}
+
+.canvas-stack .base-bg {
+  background-color: #ffffff;
+}
+
+.layers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.add-layer-btn {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  background-color: #f0fdf4;
+  color: #16a34a;
+  border-color: #bbf7d0;
+}
+
+.add-layer-btn:hover {
+  background-color: #dcfce7;
+}
+
+.layers-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.layer-item:hover {
+  background-color: #edf2f7;
+}
+
+.layer-item.active {
+  border-color: var(--accent-color);
+  background-color: #e0f2fe;
+}
+
+.layer-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}
+
+.layer-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.layer-controls button {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.1s;
+}
+
+.layer-controls button:hover {
+  opacity: 1;
+}
+
+.layer-controls .delete-btn:hover {
+  color: #ef4444;
+}

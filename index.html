@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawing app (Layers & Undo)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="sidebar left-sidebar">
+    <div class="logo">Drawing app</div>
+
+    <div class="tools-group">
+      <button id="brushBtn" class="active" onclick="setTool('brush')" title="Shortcut: B">Brush</button>
+      <button id="eraserBtn" onclick="setTool('eraser')" title="Shortcut: E">Eraser</button>
+      <button id="bucketBtn" onclick="setTool('bucket')" title="Shortcut: G">Bucket</button>
+      <button id="pickerBtn" onclick="setTool('picker')" title="Shortcut: I">Picker</button>
+      <button id="undoBtn" onclick="undo()" style="grid-column: span 2; background-color: #f1f5f9;">↩ Undo
+        (Ctrl+Z)</button>
+      <button class="clear-btn" onclick="clearActiveLayer()">Clear Layer</button>
+    </div>
+
+    <div class="brush-settings">
+      <label for="brushSize">Size: <span id="sizeVal">5</span>px</label>
+      <input type="range" id="brushSize" min="1" max="100" value="5">
+
+      <label for="layerOpacity" style="margin-top: 10px;">Layer Opacity: <span id="opacityVal">100</span>%</label>
+      <input type="range" id="layerOpacity" min="0" max="100" value="100">
+    </div>
+
+    <div class="file-operations" style="width: 100%;">
+      <button onclick="exportImage()"
+        style="width: 100%; background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd;">💾 Export PNG</button>
+    </div>
+
+    <div class="color-section">
+      <label class="section-label">Palette:</label>
+      <div class="picker-wrapper">
+        <canvas id="colorSquare" width="160" height="160"></canvas>
+        <canvas id="hueSlider" width="20" height="160"></canvas>
+      </div>
+      <div class="hex-input-group">
+        <div id="colorPreview" class="preview-box-small"></div>
+        <input type="text" id="hexInput" placeholder="#000000" maxlength="7">
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-container">
+    <div id="canvasStack" class="canvas-stack">
+    </div>
+  </div>
+
+  <div class="sidebar right-sidebar">
+    <div class="layers-header">
+      <span class="section-label">Layers</span>
+      <button class="add-layer-btn" onclick="addLayerWithHistory()">+ New</button>
+    </div>
+    <div id="layersList" class="layers-list">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
